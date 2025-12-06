@@ -1,0 +1,48 @@
+# Gitignore para projeto RIPE Atlas
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Dados
+data/raw/*.json
+data/processed/*.csv
+data/processed/*.json
+
+# Manter estrutura de diretórios
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Outputs
+output/graphs/*.png
+output/reports/*.pdf
+
+# Configuração (contém API key)
+config.yaml
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Logs
+*.log

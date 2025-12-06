@@ -1,0 +1,77 @@
+# Configuração RIPE Atlas - Copie este arquivo para config.yaml e preencha os valores
+
+# API Configuration
+ripe_atlas:
+  api_key: "YOUR_API_KEY_HERE"  # Obtenha em https://atlas.ripe.net/keys/
+  
+# Measurement Configuration
+measurements:
+  duration: 86400  # 24 hours in seconds
+  interval: 3600   # 60 minutes in seconds
+  protocol: "ICMP"
+  
+  # Targets - Streaming Services
+  # IMPORTANTE: Verifique os IPs reais antes de iniciar as medições
+  targets:
+    - name: "Disney Plus"
+      ipv4: "34.110.155.89"
+      ipv6: "2600:1901:0:84f4::80"
+      
+    - name: "HBO Max"
+      ipv4: "13.249.98.43"
+      ipv6: "2600:9000:2502:e00:4:6cac:8b40:93a1"
+      
+    - name: "Spotify"
+      ipv4: "35.186.224.24"
+      ipv6: "2600:1901:1:7c5::"
+
+# Probe Selection Criteria
+probes:
+  total: 45
+  continents: 5
+  countries_per_continent: 3
+  probes_per_country: 3
+  
+  # Continentes e países selecionados
+  selection:
+    Europe:
+      - "DE"  # Germany
+      - "FR"  # France
+      - "NL"  # Netherlands
+    
+    Asia:
+      - "JP"  # Japan
+      - "SG"  # Singapore
+      - "IN"  # India
+    
+    "North America":
+      - "US"  # United States
+      - "CA"  # Canada
+      - "MX"  # Mexico
+    
+    "South America":
+      - "BR"  # Brazil
+      - "AR"  # Argentina
+      - "CL"  # Chile
+    
+    Oceania:
+      - "AU"  # Australia
+      - "NZ"  # New Zealand
+      - "NC"  # New Caledonia
+
+# Analysis Configuration
+analysis:
+  metrics:
+    - latency
+    - hop_count
+  
+  aggregation_levels:
+    - probe
+    - country
+    - continent
+
+# Visualization Configuration
+visualization:
+  output_format: "png"
+  dpi: 300
+  figsize: [12, 8]
